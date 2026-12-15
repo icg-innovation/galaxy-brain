@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Galaxy Brain stand: on the day</title>
+<!-- A4 sheet for the person running the stall. Volunteers use volunteer-guide.html;
+     the one-off install is in docs/setup.md. -->
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1a1c33; margin: 0; line-height: 1.4; font-size: 10pt; }
+  .eyebrow { font-weight: 600; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: #3b2a7a; }
+  h1 { color: #b8560f; font-size: 20pt; margin: 1mm 0 2mm; }
+  h2 { color: #3b2a7a; font-size: 13pt; margin: 5mm 0 2mm; padding-bottom: 1mm; border-bottom: 0.6mm solid #b14aed; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 3mm 0 1mm; break-after: avoid; }
+  p { margin: 0 0 2mm; }
+  .lede { font-size: 11pt; color: #444; }
+  ol, ul { margin: 0 0 2mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; break-inside: avoid; }
+  .check { list-style: none; padding-left: 0; columns: 2; column-gap: 8mm; }
+  .check li::before { content: "☐ "; font-weight: 700; }
+  .note { border-left: 0.8mm solid #fcb045; background: #fff4e6; padding: 2mm 3mm; margin: 2mm 0; border-radius: 0 2mm 2mm 0; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 9pt; background: #f3f1fb; padding: 0 1mm; border-radius: 1mm; }
+  .cmd { font-family: ui-monospace, Menlo, monospace; font-size: 9pt; background: #f3f1fb; padding: 1.5mm 3mm; border-radius: 1.5mm; margin: 1mm 0 1.5mm; }
+</style>
+</head>
+<body>
+<div class="eyebrow">Outreach stand · on the day</div>
+<h1>Galaxy Brain stand: on the day</h1>
+<p class="lede">For the person running the stall: what to bring, how to set out the stand, what to do if
+something goes wrong, and how to pack away. Keep it in the kit box. Volunteers showing the stand to
+visitors use the volunteer guide. The one-off install is in <code>docs/setup.md</code>.</p>
+
+<h2>What to bring</h2>
+<ul class="check">
+  <li>Touchscreen Chromebook and its charger</li>
+  <li>TV or monitor, its power lead, and an HDMI (or USB-C to HDMI) cable</li>
+  <li>Extension lead (at least three sockets)</li>
+  <li>Styluses (fibre-tip) and a pot to keep them in</li>
+  <li>Galaxy shape cards (a few sets)</li>
+  <li>Take-away explainer cards and how-it-works leaflets</li>
+  <li>The visitor drawings consent sign</li>
+  <li>Printed volunteer guides, and this sheet</li>
+  <li>Screen wipes or a microfibre cloth</li>
+  <li>Tape, to tidy cables</li>
+</ul>
+
+<h2>Before the event (at the office)</h2>
+<p>Connect the Chromebook to Wi-Fi, open the Linux Terminal and update to the latest network:</p>
+<div class="cmd">cd ~/galaxy-brain &amp;&amp; git pull</div>
+<p>If this fails with <code>gnutls_handshake() failed</code> or <code>SSL_ERROR_SYSCALL</code>, the Chromebook is
+not really online: open any website in Chrome and sign in to the Wi-Fi first. The stand needs no internet
+at the event.</p>
+
+<h2>Setting up</h2>
+<ol>
+  <li>Plug in the Chromebook and the TV, and connect them with the HDMI cable.</li>
+  <li>Open the Terminal and start the server:
+    <div class="cmd">cd ~/galaxy-brain &amp;&amp; .venv/bin/galaxy-brain --port 8000</div>
+    Wait for <code>Uvicorn running</code>. Leave this window open.</li>
+  <li>Open a Chrome window at <code>localhost:8000/display</code>, drag it onto the TV and make it full screen
+    (the □ key with arrows, or F4).</li>
+  <li>Open another Chrome window (Ctrl+N) at <code>localhost:8000/</code> on the Chromebook's screen and make it
+    full screen.</li>
+  <li><b>Fold the Chromebook into tent mode</b> (an upside-down V, screen facing visitors). This turns off the
+    keyboard and trackpad.</li>
+  <li><b>Folding switches the TV to mirrored, so switch it back to extended:</b> swipe up from the bottom of the
+    screen, tap the clock, tap the gear icon, go to <b>Device → Displays</b> and turn off <b>Mirror built-in
+    display</b>. If the display window has jumped to the Chromebook, move it back to the TV and make it full
+    screen.</li>
+  <li>On the drawing page, tap the Galaxy Brain logo and choose <b>Start kiosk</b>.</li>
+  <li>Tap the drawing page once: the sounds play from the Chromebook, and only start after a tap.</li>
+  <li><b>Check it works:</b> draw a spiral and tap <b>Send!</b>. The TV should animate and make a sound.</li>
+  <li>Put up the visitor drawings consent sign, where visitors can see it before they draw.</li>
+</ol>
+<div class="note">Fold first, then fix the displays: folding it again turns mirroring back on.</div>
+
+<h2>The staff menu</h2>
+<p>Tap the Galaxy Brain logo or the "Draw a galaxy!" heading on the drawing page:</p>
+<ul>
+  <li><b>Start kiosk / End session:</b> lock the page full screen, or release it.</li>
+  <li><b>Clear screen and history:</b> for rude drawings. Removes the drawing from the TV and the
+    "Previously classified" row straight away.</li>
+  <li><b>Reload page:</b> reloads without the "leave this page?" question.</li>
+</ul>
+
+<h2>If something goes wrong</h2>
+<ul>
+  <li><b>The TV shows the same as the Chromebook:</b> it is mirroring. Turn off <b>Mirror built-in display</b> as in
+    step 6.</li>
+  <li><b>No sound:</b> tap the drawing page once. If still silent, the sound may be going to the TV: in Quick
+    Settings (tap the clock), open the audio output and pick the Chromebook's speakers, and check the volume.</li>
+  <li><b>Nothing happens on the TV after Send!:</b> reload the display window, then the drawing page, and send
+    again.</li>
+  <li><b>A page won't load:</b> check the Terminal still says Uvicorn is running. If it has stopped, start it again
+    as in step 2.</li>
+  <li><b>Anything else freezes:</b> in the Terminal, press Ctrl+C, start the server again, and use
+    <b>Reload page</b> on the drawing page. The pages reconnect by themselves.</li>
+  <li><b>Stray lines appear while drawing:</b> clean the screen. Hands resting on the screen also draw, so ask
+    visitors to keep their hand off it.</li>
+</ul>
+
+<h2>Packing away</h2>
+<ol>
+  <li>Unfold the Chromebook, choose <b>End session</b> in the staff menu, and press Ctrl+C in the Terminal.</li>
+  <li>Shut the Chromebook down, then unplug everything.</li>
+  <li>Count the styluses back in, and wipe the screen.</li>
+</ol>
+<p>Visitors' drawings are saved on the Chromebook to train the next network. Copy them off afterwards (see
+<code>docs/setup.md</code>, "Visitor drawings").</p>
+</body>
+</html>

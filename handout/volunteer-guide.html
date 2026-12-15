@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Galaxy Brain stand: volunteer guide</title>
+<!-- A4 guide for volunteers showing the stand to visitors. Setup and troubleshooting
+     for the person running the stall are in stand-on-the-day.html. -->
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1a1c33; margin: 0; line-height: 1.4; font-size: 10pt; }
+  .eyebrow { font-weight: 600; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: #3b2a7a; }
+  h1 { color: #b8560f; font-size: 20pt; margin: 1mm 0 2mm; }
+  h2 { color: #3b2a7a; font-size: 13pt; margin: 5mm 0 2mm; padding-bottom: 1mm; border-bottom: 0.6mm solid #b14aed; break-after: avoid; }
+  h3 { font-size: 10pt; margin: 2.5mm 0 0.5mm; break-after: avoid; }
+  p { margin: 0 0 2mm; }
+  .lede { font-size: 11pt; color: #444; }
+  ol, ul { margin: 0 0 2mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; break-inside: avoid; }
+  .idea { border-left: 0.8mm solid #fcb045; background: #fff4e6; padding: 2.5mm 3.5mm; border-radius: 0 2mm 2mm 0; font-size: 11pt; }
+  .stages { display: grid; grid-template-columns: 22mm 1fr; gap: 1.2mm 3mm; margin-bottom: 2mm; }
+  .stages b { color: #b8560f; }
+  .qa h3 + p { margin-bottom: 1.5mm; }
+  .secret { border: 0.4mm dashed #b14aed; border-radius: 2mm; padding: 2mm 3mm; }
+</style>
+</head>
+<body>
+<div class="eyebrow">Outreach stand · volunteer guide</div>
+<h1>Galaxy Brain stand: volunteer guide</h1>
+<p class="lede">For volunteers showing the stand to visitors: how to get people drawing, what the TV shows,
+and answers to the questions visitors ask. No computing knowledge needed. If anything stops working, ask the
+person running the stall.</p>
+
+<h2>The idea in one line</h2>
+<p class="idea">You draw a galaxy, and a tiny artificial brain works out what kind it is, while the TV shows
+every one of its neurons thinking.</p>
+
+<h2>Getting a visitor started</h2>
+<ol>
+  <li><b>"Pick a galaxy and draw it."</b> Hand them a shape card and a stylus: elliptical (an oval), spiral
+    (a blob with curving arms), edge-on (a thin flat lens) or ring (a circle with a dot in the middle).</li>
+  <li><b>"Now tap Send! and watch the TV."</b> The network reads the drawing left to right, layer by layer,
+    and ends with its answer, how sure it is, and a real photo of that kind of galaxy from the Euclid space
+    telescope.</li>
+  <li><b>"Did it get it right?"</b> If not, they can tap <b>Wrong answer? Tell us what you drew</b>.</li>
+  <li><b>"Want to see how it decided?"</b> After the answer, the step buttons under the drawing explain each
+    stage on the TV.</li>
+  <li><b>"Can you fool it?"</b> Try a spiral with one arm, a squashed ring, or something that isn't a galaxy at
+    all.</li>
+</ol>
+<p>Nobody drawing? Tap <b>Show me an example</b> to play one on the TV. The TV also plays examples by itself
+when the stand is idle.</p>
+
+<h2>What the TV shows</h2>
+<div class="stages">
+  <b>Pixels</b><span>The drawing shrunk to 28 × 28 squares: 784 numbers. That is all the network sees.</span>
+  <b>Edges</b><span>8 "edge spotters", tiny patterns that light up where they match the drawing.</span>
+  <b>Shapes</b><span>16 "shape spotters" that combine edges into arms, centres and outlines.</span>
+  <b>Thinking</b><span>84 neurons in four layers. Orange lines push a neuron on; purple pushes it off.</span>
+  <b>Deciding</b><span>A score for each answer, turned into percentages.</span>
+  <b>Answer</b><span>The winner, if it is more than 50% sure; otherwise "???".</span>
+</div>
+<p>Brighter colours mean bigger numbers. These are the network's real values for this drawing, not a canned
+animation.</p>
+
+<div class="secret">
+  <h3>The secret</h3>
+  <p>The network can also recognise <b>cats</b>. It is not on the cards: let visitors discover it. If a child
+  draws a cat, it will usually say so.</p>
+</div>
+
+<h2>Between visitors</h2>
+<ul>
+  <li><b>Clear</b> wipes the drawing; <b>Undo</b> removes the last stroke.</li>
+  <li>Wipe the screen now and then: smudges and resting hands make stray lines.</li>
+</ul>
+
+<h2>The staff menu</h2>
+<p>Tap the Galaxy Brain logo or the "Draw a galaxy!" heading on the drawing page:</p>
+<ul>
+  <li><b>Clear screen and history:</b> for rude drawings. Removes the drawing from the TV and the
+    "Previously classified" row straight away.</li>
+  <li><b>Reload page:</b> reloads without the "leave this page?" question. Use it if the drawing page looks
+    stuck.</li>
+  <li><b>Start kiosk / End session:</b> lock the page full screen, or release it. Leave it in kiosk mode.</li>
+</ul>
+
+<h2>Useful lines</h2>
+<ul>
+  <li>"Nobody told it what a spiral looks like. It learned from thousands of examples."</li>
+  <li>"This brain has about 28,000 numbers. The big AI chatbots have hundreds of billions, but they learn the
+    same basic way."</li>
+  <li>"Astronomers use networks like this to sort millions of galaxies from telescopes like Euclid."</li>
+  <li>"You can play it at home: icg-innovation.github.io/galaxy-brain"</li>
+</ul>
+
+<h2>Visitor questions</h2>
+<div class="qa">
+  <h3>Why did it get my drawing wrong?</h3>
+  <p>It only knows what it was shown, and some shapes look alike: a circle with a big dot could be an elliptical
+  or a ring. It gets about 9 in 10 galaxy drawings right that it has never seen before.</p>
+  <h3>How did it learn?</h3>
+  <p>It started with random numbers and guessed at random. We showed it thousands of labelled drawings, and after
+  each guess nudged its numbers slightly towards the right answer. That takes a few minutes on a laptop.</p>
+  <h3>What did it learn from?</h3>
+  <p>Computer-made wobbly sketches, tracings of real Euclid galaxies, doodles from Google's Quick, Draw!
+  (so it can say "???"), and drawings from visitors to this stand.</p>
+  <h3>Is my drawing kept?</h3>
+  <p>Yes, to help train the next version (see the consent sign). Nothing else about them is kept. If they would rather
+  it wasn't, ask the person running the stall to delete it.</p>
+  <h3>Is it like ChatGPT?</h3>
+  <p>Same basic idea, a network that learns from examples, but millions of times smaller, so every neuron fits
+  on the screen. It can only sort drawings, not talk.</p>
+  <h3>Where do the galaxy photos come from?</h3>
+  <p>The European Space Agency's Euclid space telescope. Real astronomers sorted those galaxies with a much
+  bigger network called Zoobot.</p>
+  <h3>Why is it so slow?</h3>
+  <p>It isn't: the answer takes a few thousandths of a second. The TV slows it down so you can watch it think.</p>
+</div>
+
+<h2>If something isn't working</h2>
+<ul>
+  <li><b>The drawing page seems stuck:</b> wait a few seconds; it unlocks when the TV finishes. If it
+    stays stuck, use <b>Reload page</b> in the staff menu.</li>
+  <li><b>Anything else</b> (no sound, a frozen or blank screen, the TV showing the wrong thing): ask the person
+    running the stall. Please don't unplug, unfold or restart anything yourself.</li>
+</ul>
+</body>
+</html>

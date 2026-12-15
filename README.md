@@ -33,6 +33,9 @@ how the network works and learned, for interested visitors (print double-sided).
 panels are placeholders) on how the ICG research software engineers apply the same
 methods in other fields. The kiosk TV also shows the four shapes
 with real Euclid photos while idle, so the shape cards are optional.
+`stand-on-the-day.pdf` (for the person running the stall: kit list, setup,
+troubleshooting, packing away) and `volunteer-guide.pdf` (for volunteers showing
+visitors: what to say, what the TV shows, visitor questions) are A4 staff sheets.
 `handout/example-shapes.png` shows examples of the training sketches for each
 galaxy shape.
 

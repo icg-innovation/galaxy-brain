@@ -80,18 +80,23 @@ animate on the TV and the step buttons should appear under the drawing.
 The drawing page works with touch (and a stylus) with no setup: draw with a
 finger, and tap **Send!**, **Undo**, **Clear** and the step buttons.
 
-To stop visitors using the keyboard and trackpad:
+Put the Chromebook in **tent mode** (folded back into an upside-down V, with
+the screen facing visitors). This turns off the keyboard and trackpad, so
+visitors can only use the touchscreen.
 
-- **Recommended: laptop mode with the keyboard covered.** Keep the
-  Chromebook open as a laptop, so the TV stays a separate screen, and
-  cover or block the keyboard and trackpad physically (a sheet of card, or
-  a stand that sits over them).
-- **Folded into tablet mode:** folding a convertible all the way back turns
-  off its keyboard and trackpad, but ChromeOS then mirrors the TV instead of
-  using it as a second screen. Plugging in a USB mouse (or a wireless mouse's
-  receiver) usually switches ChromeOS back to an extended desktop while
-  folded; hide the mouse out of reach. This depends on the device and
-  ChromeOS version, so check it before the event.
+Folding it makes ChromeOS switch the TV to **mirrored**, showing the same as
+the Chromebook. Switch it back to **extended** after folding:
+
+1. Swipe up from the bottom of the Chromebook's screen to show the shelf, and
+   tap the clock to open Quick Settings.
+2. Tap the gear icon to open **Settings → Device → Displays**.
+3. Turn off **Mirror built-in display**.
+4. Move the display window back onto the TV if it has jumped across, and
+   make it full screen again.
+
+Fold it into tent mode first, then fix the displays: folding it again turns
+mirroring back on. If tent mode isn't possible, keep it as a laptop and cover
+the keyboard and trackpad with a sheet of card.
 
 Then lock the drawing page: tap the Galaxy Brain logo or the
 "Draw a galaxy!" heading and choose **Start kiosk**. The page
@@ -194,8 +199,8 @@ Then start it again as in step 5 and reload both windows.
   pages reconnect by themselves.
 - **Clean the touchscreen** regularly. Smudges cause stray strokes.
 - **The TV shows the same as the Chromebook:** turn off mirroring in
-  **Settings → Device → Displays**. If the Chromebook is folded into tablet
-  mode, ChromeOS forces mirroring; see step 6.
+  **Settings → Device → Displays**. Folding the Chromebook into tent mode
+  turns mirroring back on; see step 6.
 - **`git pull` fails with `gnutls_handshake() failed` or `SSL_ERROR_SYSCALL`:**
   the Chromebook is usually not really online. Open any website in Chrome; if
   the Wi-Fi shows a sign-in or "accept terms" page, complete it, then pull
